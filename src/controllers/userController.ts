@@ -1,4 +1,4 @@
-import { UserService } from "../services/userService";
+import { UserService } from "../services/UserService";
 import { Request, Response } from "express";
 
 const userService = new UserService();

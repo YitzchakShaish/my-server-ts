@@ -2,6 +2,7 @@ import "reflect-metadata";
 import express from "express";
 import { AppDataSource } from "./config/datasource";
 import userRoutes from './routes/userRoutes';
+import postRoutes from './routes/postRoutes'
 import { config } from './config';
 import { logger } from './middleware/logger';
 
@@ -10,6 +11,7 @@ const app: express.Application = express();
 app.use(logger);
 app.use(express.json());
 app.use('/api', userRoutes);
+app.use('/api', postRoutes)
 
 AppDataSource.initialize()
   .then(() => {
