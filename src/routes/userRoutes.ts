@@ -1,8 +1,15 @@
-import { Router } from 'express';
-import { getAllUsers, getUserById } from '../controllers/userController';
-import { config } from '../config';
+import { Router } from "express";
+import { createUser, getAllUsers, getUserById } from "../controllers/userController";
+
+
 const router = Router();
 
-router.get(`${config.userRoute}`, getAllUsers);
-router.get(`${config.userRoute}/:id`, getUserById);
+router.get("/users", getAllUsers);
+
+router.get("/users/:id", getUserById);
+
+router.post("/users", createUser); 
+
+
+
 export default router;

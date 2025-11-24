@@ -21,7 +21,9 @@
     "rootDir": "src",
     "outDir": "dist",
     "lib": ["ESNext"],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true
   },
   "include": ["src/**/*"]
 }

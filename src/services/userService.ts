@@ -1,27 +1,55 @@
-import fs from 'fs';
-import path from 'path';
-
-interface User {
-  id: number;
-  name: string;
-  email: string;
-}
+import { AppDataSource } from "../config/datasource";
+import { User } from "../entities/User";
+import { validate } from "class-validator";
 
 export class UserService {
-private dataPath = path.join(__dirname, '../DB/data.json');
+  private repo = AppDataSource.getRepository(User);
 
-  private readData(): { users: User[] } {
-    const raw = fs.readFileSync(this.dataPath, 'utf-8');
-    return JSON.parse(raw);
+  async createUser(name: string, email: string) {
+    const user = new User();
+    user.name = name;
+    user.email = email;
+    const existing = await this.repo.findOne({ where: { email } });
+    if (existing) {
+      return {
+        success: false,
+        errors: [{ field: "email", messages: ["Email already in use"] }]
+      };
+    }
+    const errors = await validate(user);
+    if (errors.length > 0) {
+      return {
+        success: false,
+        errors: errors.map(err => ({
+          field: err.property,
+          messages: Object.values(err.constraints || {})
+        }))
+      };
+    }
+
+    const saved = await this.repo.save(user);
+    return { success: true, user: saved };
   }
 
-  getAllUsers(): User[] {
-    const data = this.readData();
-    return data.users;
+  async getAllUsers() {
+    try {
+      const users = await this.repo.find();
+      return { success: true, data: users };
+    } catch (err) {
+      return { success: false, error: "Unable to fetch users", details: err };
+    }
   }
 
-  getUserById(id: number): User | undefined {
-    const data = this.readData();
-    return data.users.find(u => u.id === id);
+   async getUserById(id: number) {
+    try {
+      const user = await this.repo.findOne({ where: { id } });
+      if (!user) {
+        return { success: false, message: "User not found" };
+      }
+      return { success: true, data: user };
+    } catch (err) {
+      return { success: false, message: "Database or server error" };
+    }
   }
+
 }
