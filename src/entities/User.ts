@@ -1,7 +1,8 @@
-import { Entity, Column, OneToMany } from "typeorm";
+import { Entity, Column, OneToMany, ManyToMany, JoinTable } from "typeorm";
 import { IsEmail, Length } from "class-validator";
 import { BaseEntity } from "./BaseEntity";
 import { Post } from "./Post";
+import { Group } from "./Group";
 
 
 
@@ -17,4 +18,8 @@ export class User extends BaseEntity {
 
   @OneToMany(() => Post, post => post.user)
   posts!: Post[];
+
+  @ManyToMany(() => Group, group => group.users)
+  @JoinTable()
+  groups!: Group[];
 }

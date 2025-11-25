@@ -53,3 +53,10 @@ export async function createUser(req, res) {
     data: result.user
   });
 }
+
+export async function getUserGroups(req: Request, res: Response) {
+    const userId = parseInt(req.params.id);
+    const result = await userService.getUserGroups(userId);
+    if (!result.success) return res.status(404).json(result);
+    return res.status(200).json(result);
+}

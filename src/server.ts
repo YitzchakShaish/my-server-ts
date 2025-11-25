@@ -3,6 +3,7 @@ import express from "express";
 import { AppDataSource } from "./config/datasource";
 import userRoutes from './routes/userRoutes';
 import postRoutes from './routes/postRoutes'
+import groupRoutes from './routes/groupRoutes'
 import { config } from './config';
 import { logger } from './middleware/logger';
 
@@ -12,6 +13,8 @@ app.use(logger);
 app.use(express.json());
 app.use('/api', userRoutes);
 app.use('/api', postRoutes)
+app.use('/api', groupRoutes)
+
 
 AppDataSource.initialize()
   .then(() => {
