@@ -26,7 +26,6 @@ export async function getAllUsers(_req, res) {
 export async function getUserById(req: Request, res: Response) {
   const id =  parseInt(req.params.id);
   const result = await userService.getUserById(id);
-
   if (!result.success) {
     return res.status(
       result.message === "User not found" ? 404 : 500
