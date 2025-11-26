@@ -23,6 +23,8 @@ export async function getAllUsers(_req, res) {
 }
 
 
+
+
 export async function getUserById(req: Request, res: Response) {
   const id =  parseInt(req.params.id);
   const result = await userService.getUserById(id);
